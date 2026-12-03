@@ -10,6 +10,28 @@
     <link rel="stylesheet" href="css/responsive.css" />
   </head>
   <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="index.html">Zyn<i>e</i>ma</a>
+        <button id="menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav">Menu</button>
+        <nav id="nav" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <span class="nav-item" aria-disabled="true">Movies</span>
+          <span class="nav-item" aria-disabled="true">TV Shows</span>
+          <span class="nav-item" aria-disabled="true">Anime</span>
+          <span class="nav-item" aria-disabled="true">Browse</span>
+          <span class="nav-divider" role="separator"></span>
+          <span class="nav-item" aria-disabled="true">Watchlist</span>
+          <span class="nav-item" aria-disabled="true">Profile</span>
+          <a class="btn" href="login.html" aria-current="page">Sign In</a>
+          <a class="btn btn-primary" href="signup.html">Get Started</a>
+        </nav>
+      </div>
+    </header>
+    <script type="module">
+      import { wireNav } from "./js/ui.js";
+      wireNav();
+    </script>
     <div class="auth">
       <aside class="art">
         <a class="brand" href="index.html">Zyn<i>e</i>ma</a>
@@ -101,7 +123,7 @@ const HANDOFF_ENDPOINT = `${DASHBOARD_ORIGIN}/api/auth/handoff`;
   function safeDashboardPath(value) {
     try {
       const destination = new URL(value || "/", DASHBOARD_ORIGIN);
-      if (destination.origin !== DASHBOARD_ORIGIN) return "/";
+      if (destination.origin !== DASHBOARD_ORIGIN) return "/";                                          
       return `${destination.pathname}${destination.search}${destination.hash}`;
     } catch {
       return "/";
@@ -109,14 +131,13 @@ const HANDOFF_ENDPOINT = `${DASHBOARD_ORIGIN}/api/auth/handoff`;
   }
 
   function handoffToDashboard(session, requestedNext) {
-    if (
+    if (                                                                                                                               
       !session?.access_token ||
       !session?.refresh_token ||
       !session?.user?.id
     ) {
       throw new Error("Your login session could not be verified. Please sign in again.");
-    }
-
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   
     const expiresAt = Number(
       session.expires_at ??
         Math.floor(Date.now() / 1000) + Number(session.expires_in || 3600)
@@ -127,7 +148,7 @@ const HANDOFF_ENDPOINT = `${DASHBOARD_ORIGIN}/api/auth/handoff`;
     }
 
     const values = {
-      access_token: session.access_token,
+      access_token: session.access_token,                                                             
       refresh_token: session.refresh_token,
       expires_at: String(expiresAt),
       user_id: session.user.id,
@@ -175,28 +196,28 @@ const HANDOFF_ENDPOINT = `${DASHBOARD_ORIGIN}/api/auth/handoff`;
         if (data.session) {
           handoffToDashboard(data.session, nextParam());
         }
-      }
+      }                                    
     } catch (error) {
       console.error("Existing-session handoff failed:", error);
       toast(friendlyError(error), "error");
     }
-  }
+  }    
 
   $("f").addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (busy) return;
+    if (busy) return;                                                                                                                        
 
     const emailInput = $("email");
-    const passwordInput = $("pw");
-
+    const passwordInput = $("pw");  
+     
     fieldError(
-      emailInput,
+      emailInput,    
       isEmail(emailInput.value) ? "" : "Enter a valid email address."
     );
     fieldError(
-      passwordInput,
+      passwordInput,                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
       passwordInput.value ? "" : "Enter your password."
-    );
+    );                                                                               
 
     if (!isEmail(emailInput.value) || !passwordInput.value) return;
 

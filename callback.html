@@ -10,6 +10,27 @@
     <link rel="stylesheet" href="css/responsive.css" />
   </head>
   <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="index.html">Zyn<i>e</i>ma</a>
+        <button id="menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav">Menu</button>
+        <nav id="nav" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <span class="nav-item" aria-disabled="true">Movies</span>
+          <span class="nav-item" aria-disabled="true">TV Shows</span>
+          <span class="nav-item" aria-disabled="true">Anime</span>
+          <span class="nav-item" aria-disabled="true">Browse</span>
+          <span class="nav-divider" role="separator"></span>
+          <!-- <span class="nav-item" aria-disabled="true">Watchlist</span> -->
+          <a class="btn" href="login.html">Sign In</a>
+          <a class="btn btn-primary" href="signup.html">Get Started</a>
+        </nav>          
+      </div>
+    </header>
+    <script type="module">
+      import { wireNav } from "./js/ui.js";
+      wireNav();
+    </script>
     <div class="auth">
       <aside class="art">
         <a class="brand" href="index.html">Zyn<i>e</i>ma</a>
@@ -26,16 +47,16 @@
             style="margin: 0 auto 1rem; width: 32px; height: 32px"
           ></div>
           <h1>One moment…</h1>
-        </div>
+        </div>                                   
         <div class="form state hidden" id="bad">
           <div class="ico">⚠️</div>
           <h1>Link problem</h1>
           <p class="sub" id="why">This link is invalid or has expired.</p>
           <a class="btn btn-primary" href="login.html">Back to sign in</a>
         </div>
-      </main>
-    </div>
-    <script type="module">
+      </main>                                                                        
+    </div>                                                  
+    <script type="module">                                    
       import { supabase } from "./js/supabase.js";
       import { CONFIG } from "./js/config.js";
       const q = new URLSearchParams(location.search),
@@ -44,13 +65,13 @@
         code = q.get("code"),
         tokenHash = q.get("token_hash") || h.get("token_hash"),
         err =
-          q.get("error_description") ||
+          q.get("error_description") ||   
           h.get("error_description") ||
           q.get("error_code") ||
           h.get("error_code") ||
           q.get("error") ||
           h.get("error");
-      function fail(m) {
+      function fail(m) {         
         document.getElementById("s").classList.add("hidden");
         document.getElementById("bad").classList.remove("hidden");
         if (m) document.getElementById("why").textContent = m;
@@ -73,7 +94,7 @@
       else {
         try {
           const result = code
-            ? await supabase.auth.exchangeCodeForSession(code)
+            ? await supabase.auth.exchangeCodeForSession(code)    
             : await supabase.auth.verifyOtp({
                 token_hash: tokenHash,
                 type: type === "recovery" ? "recovery" : "email",
@@ -86,7 +107,7 @@
             );
           } else if (!result.data?.session || !result.data?.user) {
             fail("This link did not create a valid session. Request a new one.");
-          } else if (type === "recovery") {
+          } else if (type === "recovery") {                                                                                                                                                                                                                  
             location.replace("reset-password.html");
           } else if (
             (type === "signup" || type === "email") &&
@@ -99,7 +120,7 @@
                   "Your email was confirmed, but we couldn't clear the temporary session. Please return to sign in and try again.",
                 );
               } else {
-                location.replace(CONFIG.LOGIN_URL);
+                location.replace(CONFIG.LOGIN_URL);          
               }
             } catch {
               fail(

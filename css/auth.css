@@ -1,47 +1,49 @@
 .auth {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    min-height: 100vh
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 68px);
+    padding: 3rem 1.25rem;
+    background:
+        radial-gradient(ellipse at 50% 20%, #202c4350, transparent 55%),
+        var(--bg)
+}
+
+.auth::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(90deg, #080a10e8, #080a10a8 50%, #080a10d9),
+        linear-gradient(0deg, #080a10 0%, transparent 85%),
+        var(--auth-art, radial-gradient(ellipse at 65% 25%, #34456499, transparent 58%));
+    background-position: center;
+    background-size: cover;
+    content: "";
+    opacity: .8
 }
 
 .art {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: 3rem;
-    background-image: linear-gradient(180deg, #09090a44 0%, #09090a66 40%, #09090af2 100%), radial-gradient(700px 500px at 30% 20%, #ff5a1f66, transparent), var(--auth-art, linear-gradient(160deg, #2a0a0d, #09090a));
-    background-position: center;
-    background-size: cover;
-    border-right: 1px solid var(--line)
-}
-
-.art h2 {
-    font-size: clamp(2rem, 3.4vw, 3.2rem);
-    max-width: 12ch
-}
-
-.art p {
-    color: var(--mute);
-    margin-top: 1rem;
-    max-width: 36ch
-}
-
-.art .brand {
-    position: absolute;
-    top: 2rem;
-    left: 3rem
+    display: none
 }
 
 .pane {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 2rem 1.25rem
+    width: min(100%, 480px)
 }
 
 .form {
-    width: min(420px, 100%)
+    width: 100%;
+    padding: clamp(1.5rem, 5vw, 2.5rem);
+    border: 1px solid #ffffff18;
+    border-radius: 20px;
+    background: #0c101ddd;
+    box-shadow: 0 24px 80px #00000055;
+    backdrop-filter: blur(20px)
 }
 
 .form h1 {
@@ -205,4 +207,15 @@ dl.meta dd {
 
 .hidden {
     display: none !important
+}
+
+@media(max-width:860px) {
+    .auth {
+        min-height: calc(100vh - 68px);
+        padding: 1.5rem 1rem
+    }
+
+    .pane {
+        width: min(100%, 460px)
+    }
 }

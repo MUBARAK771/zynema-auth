@@ -10,6 +10,28 @@
     <link rel="stylesheet" href="css/responsive.css" />
   </head>
   <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="index.html">Zyn<i>e</i>ma</a>
+        <button id="menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav">Menu</button>
+        <nav id="nav" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <span class="nav-item" aria-disabled="true">Movies</span>
+          <span class="nav-item" aria-disabled="true">TV Shows</span>
+          <span class="nav-item" aria-disabled="true">Anime</span>
+          <span class="nav-item" aria-disabled="true">Browse</span>
+          <span class="nav-divider" role="separator"></span>
+          <span class="nav-item" aria-disabled="true">Watchlist</span>
+          <span class="nav-item" aria-disabled="true">Profile</span>
+          <a class="btn" href="login.html">Sign In</a>
+          <a class="btn btn-primary" href="signup.html" aria-current="page">Get Started</a>
+        </nav>
+      </div>
+    </header>
+    <script type="module">
+      import { wireNav } from "./js/ui.js";
+      wireNav();
+    </script>
     <div class="auth">
       <aside class="art">
         <a class="brand" href="index.html">Zyn<i>e</i>ma</a>

@@ -1,230 +1,189 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <title>Zynema </title>
+    <title>Discover your next favorite – Zynema</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore films and series, find your next favorite, and make a watchlist with Zynema."
+    />
     <link rel="icon" type="image/png" href="zynema-logo.png" />
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="stylesheet" href="css/auth.css" />
     <link rel="stylesheet" href="css/responsive.css" />
-    <meta
-      name="description"
-      content="Discover new movies and keep up with TV schedules on Zynema."
-    />
   </head>
-  <body>                               
+  <body class="site-home">
     <header class="top">
       <div class="wrap">
-        <a class="brand" href="index.html">Zyn<i>e</i>ma</a>
-        <button id="menu-btn" aria-expanded="false" aria-controls="nav">
+        <a class="brand" href="index.html" aria-label="Zynema home">Zynema</a>
+        <button
+          id="menu-btn"
+          type="button"
+          aria-label="Open navigation"
+          aria-expanded="false"
+          aria-controls="nav"
+        >
           Menu
         </button>
-        <nav id="nav">
-          <a href="#showcase">Showcase</a><a href="#cinemas">In Cinemas</a
-          ><a href="#watch-features">TV &amp; Movies</a
-          ><a href="#benefits">Benefits</a><a href="#plans">Plans</a
-          ><a class="btn" href="login.html">Sign In</a
-          ><a class="btn btn-primary" href="signup.html">Get Started</a>
+        <nav id="nav" aria-label="Main navigation">
+          <a href="index.html" aria-current="page">Home</a>
+          <span class="nav-item" aria-disabled="true">Movies</span>
+          <span class="nav-item" aria-disabled="true">TV Shows</span>
+          <span class="nav-item" aria-disabled="true">Anime</span>
+          <span class="nav-item" aria-disabled="true">Browse</span>
+          <span class="nav-divider" role="separator"></span>
+          <span class="nav-item" aria-disabled="true">Watchlist</span>
+          <a class="btn" href="login.html">Sign In</a>
+          <a class="btn btn-primary" href="signup.html">Join Zynema</a>
         </nav>
       </div>
     </header>
+
     <main>
-      <div class="hero">
-        <div class="wrap">
-          <h1>Your Next Movie Experience Starts Here.</h1>
-          <p>
-            Zynema brings film discovery, personal watchlists and curated picks
-            into one place. Create a free account in under a minute.
-          </p>
-          <div class="cta">
-            <a class="btn btn-primary" href="signup.html">Get Started</a
-            ><a class="btn" href="login.html">Sign In</a>
-          </div>
-          <div class="posters" id="showcase">
-            <div class="poster" role="img" aria-label="Featured poster"></div>
-            <div class="poster" role="img" aria-label="Featured poster"></div>
-            <div class="poster" role="img" aria-label="Featured poster"></div>
-            <div class="poster" role="img" aria-label="Featured poster"></div>
-            <div class="poster" role="img" aria-label="Featured poster"></div>
-            <div class="poster" role="img" aria-label="Featured poster"></div>
-          </div>
-          <div class="posters" id="showcase">
-            <div class="poster" role="img" aria-label="Featured poster"></div>
-            <div class="poster" role="img" aria-label="Featured poster"></div>
-            <div class="poster" role="img" aria-label="Featured poster"></div>
-            <div class="poster" role="img" aria-label="Featured poster"></div>
-            <div class="poster" role="img" aria-label="Featured poster"></div>
-            <div class="poster" role="img" aria-label="Featured poster"></div>
-          </div>
-          
-        </div>
-      </div>
-      <section id="cinemas" class="cinema-feature">
-        <div class="wrap">
-          <div class="cinema-feature-content">
-            <p class="cinema-feature-label">The big screen, in view</p>
-            <h2>Movies coming to cinemas</h2>
-            <p class="cinema-feature-copy">
-              Zynema also features movies set to arrive in cinemas, so you can
-              discover upcoming theatrical releases and see what's coming to
-              the big screen.
+      <section class="hero" aria-labelledby="featured-title">
+        <div class="wrap hero-wrap">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-mark"></span> Featured tonight</p>
+            <h1 id="featured-title">A great story is waiting.</h1>
+            <div class="hero-meta" id="featured-meta">
+              <span>Discover something new</span>
+            </div>
+            <p class="hero-description" id="featured-description">
+              Find a film for tonight, explore new series, and keep the ones
+              you love close by.
             </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="signup.html">
+                <span aria-hidden="true">＋</span> Create free account
+              </a>
+              <a class="btn btn-quiet" href="#trending-movies">
+                Explore titles <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+            <div class="featured-picks" id="featured-picks" aria-label="Featured titles"></div>
           </div>
-          <svg
-            class="cinema-feature-art"
-            viewBox="0 0 560 360"
-            role="img"
-            aria-labelledby="cinema-art-title"
-          >
-            <title id="cinema-art-title">Illustration of a cinema marquee</title>
-            <defs>
-              <linearGradient id="marquee" x1="0" x2="1" y1="0" y2="1">
-                <stop offset="0" stop-color="#ff7a36" />
-                <stop offset="1" stop-color="#e5171f" />
-              </linearGradient>
-            </defs>
-            <rect
-              x="8"
-              y="8"
-              width="544"
-              height="344"
-              rx="24"
-              fill="#151517"
-              stroke="#2a2a2e"
-              stroke-width="2"
-            />
-            <path d="M90 318V153h380v165" fill="#222225" />
-            <path
-              d="M74 151 105 85h350l31 66H74Z"
-              fill="url(#marquee)"
-            />
-            <path d="M144 86v65m68-65v65m68-65v65m68-65v65m68-65v65" stroke="#151517" stroke-width="5" opacity=".65" />
-            <rect
-              x="98"
-              y="164"
-              width="364"
-              height="94"
-              rx="12"
-              fill="#09090a"
-              stroke="#ff5a1f"
-              stroke-width="3"
-            />
-            <text
-              x="280"
-              y="222"
-              fill="#f5f2ee"
-              font-family="system-ui, sans-serif"
-              font-size="38"
-              font-weight="800"
-              letter-spacing="7"
-              text-anchor="middle"
-            >
-              CINEMA
-            </text>
-            <rect x="119" y="277" width="92" height="75" rx="8" fill="#09090a" />
-            <rect x="224" y="277" width="112" height="75" rx="8" fill="#09090a" />
-            <rect x="349" y="277" width="92" height="75" rx="8" fill="#09090a" />
-            <circle cx="280" cy="279" r="7" fill="#ff9a3c" />
-          </svg>
-        </div>
-      </section>
-      <section id="watch-features" class="watch-features">
-        <div class="wrap">
-          <p class="watch-features-label">Plan your next watch</p>
-          <h2>TV schedules and new movie discoveries</h2>
-          <p class="watch-features-intro">
-            Keep up with what's on TV and find fresh movies to add to your
-            watchlist—all in one place.
-          </p>
-          <div class="grid3">
-            <article class="card watch-feature-card">
-              <span class="watch-feature-number" aria-hidden="true">01</span>
-              <h3>Stay on top of TV schedules</h3>
-              <p>
-                Check TV schedules and plan ahead for the shows and movies you
-                don't want to miss.
-              </p>
-            </article>
-            <article class="card watch-feature-card">
-              <span class="watch-feature-number" aria-hidden="true">02</span>
-              <h3>Discover new movies</h3>
-              <p>
-                Explore trending picks and recent releases to find your next
-                movie night favorite.
-              </p>
-            </article>
+          <div class="hero-side-note" aria-hidden="true">
+            <span>Stories worth staying in for</span>
+            <span class="side-note-line"></span>
+            <span>Discover · Save · Enjoy</span>
           </div>
         </div>
+        <div class="hero-bottom-fade" aria-hidden="true"></div>
       </section>
-      <section id="benefits">
-        <div class="wrap">
-          <h2>Why join Zynema</h2>
-          <div class="grid3">
-            <div class="card">
-              <h3>Discover faster</h3>
-              <p>
-                Browse trending and new releases, and find something worth
-                watching tonight.
-              </p>
+
+      <div class="catalog">
+        <section class="catalog-section" id="trending-movies" aria-labelledby="movies-heading">
+          <div class="wrap">
+            <div class="catalog-heading">
+              <div>
+                <p class="eyebrow">Popular this week</p>
+                <h2 id="movies-heading">Trending movies</h2>
+              </div>
+              <span class="catalog-kicker">A little inspiration for tonight</span>
             </div>
-            <div class="card">
-              <h3>Keep your place</h3>
-              <p>
-                One account across every device, so your list and progress
-                follow you.
-              </p>
-            </div>
-            <div class="card">
-              <h3>Sign in once</h3>
-              <p>
-                Your Zynema login works in the movie app automatically. No
-                second sign-in.
-              </p>
+            <div class="title-rail" id="trending-movies-rail" aria-live="polite">
+              <p class="catalog-status">Finding this week’s picks…</p>
             </div>
           </div>
-        </div>
-      </section>
-      <section id="plans">
-        <div class="wrap">
-          <h2>Free and Premium</h2>
-          <div class="grid3">
-            <div class="card">
-              <h3>Free</h3>
-              <ul>
-                <li>Browse and search movies</li>
-                <li>Personal watchlist</li>
-                <li>Standard recommendations</li>
-              </ul>
+        </section>
+
+        <section class="catalog-section catalog-section-alt" id="trending-shows" aria-labelledby="shows-heading">
+          <div class="wrap">
+            <div class="catalog-heading">
+              <div>
+                <p class="eyebrow">For your next series night</p>
+                <h2 id="shows-heading">Trending TV</h2>
+              </div>
+              <span class="catalog-kicker">Fresh episodes, new worlds</span>
             </div>
-            <div class="card premium">
-              <h3>Premium</h3>
-              <ul>
-                <li>Everything in Free</li>
-                <li>Ad-free experience</li>
-                <li>Early access to new features</li>
-              </ul>
+            <div class="title-rail" id="trending-shows-rail" aria-live="polite">
+              <p class="catalog-status">Finding popular series…</p>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+
+        <section class="join-banner">
+          <div class="wrap join-banner-inner">
+            <div>
+              <p class="eyebrow">Your next favorite is closer</p>
+              <h2>Make room for a new story.</h2>
+              <p>Join Zynema to save the films and series you want to come back to.</p>
+            </div>
+            <a class="btn btn-primary" href="signup.html">Get started</a>
+          </div>
+        </section>
+
+        <section class="catalog-section" id="coming-soon" aria-labelledby="upcoming-heading">
+          <div class="wrap">
+            <div class="catalog-heading">
+              <div>
+                <p class="eyebrow">On the horizon</p>
+                <h2 id="upcoming-heading">Coming soon</h2>
+              </div>
+              <span class="catalog-kicker">Keep an eye out</span>
+            </div>
+            <div class="title-rail" id="upcoming-rail" aria-live="polite">
+              <p class="catalog-status">Looking ahead…</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="why-zynema" aria-labelledby="why-heading">
+          <div class="wrap why-inner">
+            <div>
+              <p class="eyebrow">A better kind of movie night</p>
+              <h2 id="why-heading">All your good picks, in one place.</h2>
+            </div>
+            <div class="why-points">
+              <article>
+                <span class="why-icon" aria-hidden="true">✦</span>
+                <div>
+                  <h3>Find something good</h3>
+                  <p>Explore popular titles and uncover a story you might have missed.</p>
+                </div>
+              </article>
+              <article>
+                <span class="why-icon" aria-hidden="true">♡</span>
+                <div>
+                  <h3>Save it for later</h3>
+                  <p>Keep your favorites together and make choosing easier next time.</p>
+                </div>
+              </article>
+              <article>
+                <span class="why-icon" aria-hidden="true">↗</span>
+                <div>
+                  <h3>Pick up anywhere</h3>
+                  <p>Use your Zynema account to keep your discovery experience close.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
     </main>
+
     <footer>
       <div class="wrap">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Zynema home">Zynema</a>
+          <span>Find a story for tonight.</span>
+        </div>
         <span>© <span id="yr"></span> Zynema</span>
-        <nav>
-          <a href="#benefits">About</a
-          ><a href="mailto:support@zynema.com">Contact</a
-          ><a data-app-path="/privacy" href="#">Privacy Policy</a
-          ><a data-app-path="/terms" href="#">Terms</a>
+        <nav aria-label="Footer navigation">
+          <a href="#why-heading">About</a>
+          <a href="mailto:support@zynema.com">Contact</a>
+          <a data-app-path="/privacy" href="#">Privacy</a>
+          <a data-app-path="/terms" href="#">Terms</a>
         </nav>
       </div>
     </footer>
+
     <script type="module">
-      import { wireNav, wireAppLinks, loadMovieArtwork } from "./js/ui.js";
+      import { wireNav, wireAppLinks, loadHomeCatalog } from "./js/ui.js";
       wireNav();
       wireAppLinks();
-      loadMovieArtwork();
+      loadHomeCatalog();
       document.getElementById("yr").textContent = new Date().getFullYear();
     </script>
   </body>
