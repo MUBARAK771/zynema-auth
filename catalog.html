@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080a10" />
+    <title>Discover | Zynema</title>
+    <link rel="icon" href="zynema-logo.png" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/auth.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body class="catalog-page">
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="index.html" aria-label="Zynema home">Zynema</a>
+        <button
+          id="menu-btn"
+          type="button"
+          aria-label="Open navigation"
+          aria-expanded="false"
+          aria-controls="nav"
+        >
+          Menu
+        </button>
+        <nav id="nav" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="catalog.html?category=movies" data-category="movies">Movies</a>
+          <a href="catalog.html?category=tv" data-category="tv">TV Shows</a>
+          <a href="catalog.html?category=anime" data-category="anime">Anime</a>
+          <a href="catalog.html?category=browse" data-category="browse">Browse</a>
+          <span class="nav-divider" role="separator"></span>
+          <a href="catalog.html?category=watchlist" data-category="watchlist">Watchlist</a>
+          <a href="profile.html">Profile</a>
+          <a class="btn" href="login.html">Sign In</a>
+          <a class="btn btn-primary" href="signup.html">Join Zynema</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="catalog-hero" aria-labelledby="catalog-title">
+        <div class="wrap catalog-hero-inner">
+          <p class="eyebrow"><span class="eyebrow-mark"></span> Your next story starts here</p>
+          <h1 id="catalog-title">Discover something good.</h1>
+          <p id="catalog-description">Explore the films and series people are watching now.</p>
+          <form id="catalog-search" class="catalog-search" role="search">
+            <label class="sr-only" for="catalog-query">Search movies and shows</label>
+            <input id="catalog-query" name="query" type="search" placeholder="Search movies, shows, and anime" />
+            <button class="btn btn-primary" type="submit">Search</button>
+          </form>
+          <nav class="catalog-tabs" aria-label="Explore categories">
+            <a href="catalog.html?category=browse" data-category="browse">For you</a>
+            <a href="catalog.html?category=movies" data-category="movies">Movies</a>
+            <a href="catalog.html?category=tv" data-category="tv">TV Shows</a>
+            <a href="catalog.html?category=anime" data-category="anime">Anime</a>
+            <a href="catalog.html?category=watchlist" data-category="watchlist">My watchlist</a>
+          </nav>
+        </div>
+      </section>
+
+      <section class="catalog-section catalog-results" aria-labelledby="results-title">
+        <div class="wrap">
+          <div class="catalog-heading">
+            <div>
+              <p class="eyebrow" id="results-kicker">Selected for you</p>
+              <h2 id="results-title">Popular this week</h2>
+            </div>
+            <span class="catalog-kicker" id="results-count"></span>
+          </div>
+          <div id="catalog-grid" class="catalog-grid" aria-live="polite">
+            <p class="catalog-status">Finding your next favorite…</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="join-banner">
+        <div class="wrap join-banner-inner">
+          <div>
+            <p class="eyebrow">Keep your favorites close</p>
+            <h2>Make room for a new story.</h2>
+            <p>Save films and series to your watchlist on this device.</p>
+          </div>
+          <a class="btn btn-primary" href="catalog.html?category=watchlist">Open watchlist</a>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="title-dialog" class="title-dialog" aria-labelledby="dialog-title">
+      <form method="dialog">
+        <button class="dialog-close" aria-label="Close details">×</button>
+      </form>
+      <div id="dialog-content"></div>
+    </dialog>
+
+    <footer>
+      <div class="wrap">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Zynema home">Zynema</a>
+          <span>Find a story for tonight.</span>
+        </div>
+        <span>© <span id="yr"></span> Zynema</span>
+        <nav aria-label="Footer navigation">
+          <a href="catalog.html?category=browse">Browse titles</a>
+          <a href="catalog.html?category=watchlist">Watchlist</a>
+          <a href="mailto:support@zynema.com">Contact</a>
+        </nav>
+        <p class="tmdb-credit">
+          This product uses the TMDB API but is not endorsed or certified by
+          <a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer">TMDB</a>.
+        </p>
+      </div>
+    </footer>
+    <script type="module">
+      import { wireNav } from "./js/ui.js";
+      import { loadCatalogPage } from "./js/catalog.js";
+      wireNav();
+      loadCatalogPage();
+    </script>
+  </body>
+</html>

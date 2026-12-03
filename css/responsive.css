@@ -27,8 +27,7 @@
     display: flex
   }
 
-  #nav a,
-  #nav .nav-item {
+  #nav a {
     display: flex;
     align-items: center;
     min-height: 44px;
@@ -97,6 +96,25 @@
     padding-top: 2.5rem
   }
 
+  .catalog-hero {
+    min-height: 340px;
+    padding-top: 3rem
+  }
+
+  .catalog-search {
+    align-items: stretch
+  }
+
+  .catalog-search .btn {
+    min-height: 48px;
+    padding-inline: 1rem
+  }
+
+  .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem .75rem
+  }
+
   .title-rail {
     gap: .75rem;
     margin-right: -1.25rem;
@@ -130,6 +148,10 @@
 @media(max-width:420px) {
   .hero-actions .btn {
     width: 100%
+  }
+
+  .catalog-search {
+    flex-direction: column
   }
 
   .title-card {

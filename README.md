@@ -93,6 +93,7 @@ Import this folder as a project, framework preset "Other", no build command, out
 5. Use Forgot password, open the email link, confirm it returns to `www.zynema-app.online/callback.html?type=recovery`, set a new password, and sign in with it. Request another recovery link and verify that an expired or already-used link displays an error instead of redirecting elsewhere.
 
 ## Notes
-- Poster showcase loads weekly trending movie posters from TMDB. The TMDB API key in `js/config.js` is visible to visitors because this is a static site; use a server-side proxy if the key must remain private. TMDB attribution is shown below the posters.
+- Local Movies, TV Shows, Anime, Browse, and Watchlist navigation is available through `catalog.html`. Watchlist entries are stored in the browser's local storage on the current device and are not synced to a Zynema account.
+- Catalog titles load from TMDB. The TMDB API key in `js/config.js` is visible to visitors because this is a static site; use a server-side proxy if the key must remain private. The catalog page includes TMDB attribution.
 - Footer Privacy/Terms point to `APP_URL/privacy` and `/terms`; make sure those pages exist. Replace `support@zynema.com`.
 - "Remember me" stores only the email on this device; session length is set in Supabase (Auth → Sessions).
