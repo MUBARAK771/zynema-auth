@@ -136,6 +136,7 @@ const HANDOFF_ENDPOINT = `${DASHBOARD_ORIGIN}/api/auth/handoff`;
       !session?.user?.id
     ) {
       throw new Error("Your login session could not be verified. Please sign in again.");
+    }
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
     const expiresAt = Number(
       session.expires_at ??
