@@ -78,10 +78,9 @@ export async function loadMovieArtwork() {
 
 const TMDB_IMAGE_BASE = 'https://image.tmdb.org/t/p';
 
-async function fetchTitles(path) {
-  const response = await fetch(
-    `https://api.themoviedb.org/3/${path}?api_key=${CONFIG.TMDB_API_KEY}`
-  );
+async function fetchTitles(path, params = {}) {
+  const query = new URLSearchParams({ api_key: CONFIG.TMDB_API_KEY, ...params });
+  const response = await fetch(`https://api.themoviedb.org/3/${path}?${query}`);
   if (!response.ok) throw new Error(`TMDB request failed (${response.status})`);
   const data = await response.json();
   if (!Array.isArray(data.results)) throw new Error('TMDB returned an invalid title list');
@@ -194,19 +193,24 @@ function renderFeaturedPicks(titles) {
 
 export async function loadHomeCatalog() {
   if (!CONFIG.TMDB_API_KEY) {
-    ['trending-movies-rail', 'trending-shows-rail', 'upcoming-rail'].forEach(showCatalogError);
+    ['trending-movies-rail', 'trending-shows-rail', 'nollywood-rail', 'upcoming-rail'].forEach(showCatalogError);
     return;
   }
 
   const requests = await Promise.allSettled([
     fetchTitles('trending/movie/week'),
     fetchTitles('trending/tv/week'),
+    fetchTitles('discover/movie', {
+      with_origin_country: 'NG',
+      sort_by: 'popularity.desc'
+    }),
     fetchTitles('movie/upcoming')
   ]);
   const rails = [
     ['trending-movies-rail', requests[0], 'Movie'],
     ['trending-shows-rail', requests[1], 'Series'],
-    ['upcoming-rail', requests[2], 'Coming soon']
+    ['nollywood-rail', requests[2], 'Nigerian film'],
+    ['upcoming-rail', requests[3], 'Coming soon']
   ];
 
   rails.forEach(([id, request, kind]) => {
