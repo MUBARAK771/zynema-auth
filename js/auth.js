@@ -9,10 +9,8 @@ export function safeRedirect(url) {
 export const nextParam = () => safeRedirect(new URLSearchParams(location.search).get('next') || CONFIG.APP_URL);
 export const goToApp = next => location.replace(safeRedirect(next || CONFIG.APP_URL));
 
-const LOCAL_AUTH_HOSTS = new Set(['localhost', '127.0.0.1']);
 const cb = type => {
-  const origin = LOCAL_AUTH_HOSTS.has(location.hostname) ? location.origin : CONFIG.AUTH_URL;
-  const callback = new URL('/callback.html', origin);
+  const callback = new URL('/callback.html', location.origin);
   callback.searchParams.set('type', type);
   return callback.href;
 };

@@ -58,7 +58,6 @@
     </div>                                                  
     <script type="module">                                    
       import { supabase } from "./js/supabase.js";
-      import { CONFIG } from "./js/config.js";
       const q = new URLSearchParams(location.search),
         h = new URLSearchParams(location.hash.slice(1));
       const type = q.get("type") || h.get("type"),
@@ -93,34 +92,43 @@
         );
       else {
         try {
+          const otpType = type === "recovery" ? "recovery" : type === "signup" ? "signup" : "email";
           const result = code
             ? await supabase.auth.exchangeCodeForSession(code)    
             : await supabase.auth.verifyOtp({
                 token_hash: tokenHash,
-                type: type === "recovery" ? "recovery" : "email",
+                type: otpType,
               });
           if (result.error) {
             fail(
               /expired/i.test(result.error.message)
                 ? "This link has expired. Request a new one."
-                : "This link is invalid or was already used.",
+                : type === "recovery"
+                  ? "This password-reset link is invalid or was already used. Request a fresh reset email."
+                  : "This confirmation link is invalid or was already used. If your email is not confirmed yet, request a fresh confirmation email. Otherwise, go back and sign in.",
             );
-          } else if (!result.data?.session || !result.data?.user) {
+          } else if (!result.data?.user) {
             fail("This link did not create a valid session. Request a new one.");
-          } else if (type === "recovery") {                                                                                                                                                                                                                  
-            location.replace("reset-password.html");
+          } else if (type === "recovery") {
+            if (!result.data.session) {
+              fail("This password-reset link could not start a reset session. Request a new one.");
+            } else {
+              location.replace("reset-password.html");
+            }
           } else if (
             (type === "signup" || type === "email") &&
             result.data.user.email_confirmed_at
           ) {
             try {
-              const { error } = await supabase.auth.signOut();
+              const { error } = result.data.session
+                ? await supabase.auth.signOut()
+                : { error: null };
               if (error) {
                 fail(
                   "Your email was confirmed, but we couldn't clear the temporary session. Please return to sign in and try again.",
                 );
               } else {
-                location.replace(CONFIG.LOGIN_URL);          
+                location.replace(new URL("/login.html", location.origin).href);
               }
             } catch {
               fail(

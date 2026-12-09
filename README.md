@@ -5,17 +5,17 @@ Static site (HTML/CSS/vanilla JS) on Supabase Auth with PKCE. No build step.
 ## 1. Supabase setup
 1. Authentication → Providers → Email: enable, turn **Confirm email** ON.
 2. Authentication → URL Configuration:
-  - Site URL: `https://www.zythea.site`.
-  - Redirect URLs: add `https://www.zythea.site/**`, `https://app.zythea.site/**`, `http://127.0.0.1:5500/callback.html`, and `http://localhost:5500/callback.html`. Add `http://localhost:3000/callback.html` only if that is also a local development URL you use.
+  - Site URL: `https://zythea.site` (the callback in the reported failure lands on the apex host; this must match the host that stays in the browser address bar).
+  - Redirect URLs: add `https://zythea.site/**`, `https://www.zythea.site/**`, `https://app.zythea.site/**`, `http://127.0.0.1:5500/callback.html`, and `http://localhost:5500/callback.html`. Add `http://localhost:3000/callback.html` only if that is also a local development URL you use.
 3. Authentication → Email Templates → Confirm signup: use the token-hash link below. It verifies directly on the callback page and works even when the recipient opens the email in a different browser:
    ```html
-  <a href="{{ .SiteURL }}/callback.html?token_hash={{ .TokenHash }}&amp;type=email">Confirm your email</a>
+  <a href="{{ .SiteURL }}/callback.html?token_hash={{ .TokenHash }}&amp;type=signup">Confirm your email</a>
    ```
   In Authentication → Email Templates → Reset Password, use:
   ```html
   <a href="{{ .SiteURL }}/callback.html?token_hash={{ .TokenHash }}&amp;type=recovery">Reset your password</a>
   ```
-  After signup confirmation, the callback clears the temporary Supabase session and sends the user to `https://www.zythea.site/login.html`. Password-recovery links continue to the reset-password page.
+  After signup confirmation, the callback clears any temporary Supabase session and sends the user to sign in on the same host. Password-recovery links continue to the reset-password page.
 4. Put `SUPABASE_URL` and the **anon** key in `js/config.js` (public values; never the service_role key).
 5. Optional profile table with RLS:
 ```sql
@@ -31,7 +31,7 @@ create trigger on_signup after insert on auth.users for each row execute functio
 ## 2. Single sign-on (read this)
 The auth site and dashboard use separate browser origins and do not share browser storage. The dashboard's handoff accepts the sign-in form POST and establishes its own server-side session cookie; access and refresh tokens are sent in the POST body, never in redirect URLs. The auth callback is reserved for email confirmation and password recovery.
 
-For seamless sign-on, configure both `www.zythea.site` and `app.zythea.site` to use the `.zythea.site` parent cookie domain and implement cookie handling with `@supabase/ssr`. Otherwise, the dashboard handoff establishes its own session.
+For seamless sign-on, configure both `zythea.site` and `app.zythea.site` to use the `.zythea.site` parent cookie domain and implement cookie handling with `@supabase/ssr`. Otherwise, the dashboard handoff establishes its own session.
 
 ## 3. Main Next.js app (App Router)
 The cookie-reading middleware below is for the shared-cookie setup only. Without shared-cookie configuration, it will not see the auth site's session; use the dashboard handoff flow or configure shared cookies on subdomains of a domain you own.
@@ -89,11 +89,11 @@ Add a logout route calling `supabase.auth.signOut()` and redirecting to the auth
 Import this folder as a project, framework preset "Other", no build command, output directory `.`. Add the custom domain, then update Supabase redirect URLs.
 
 ## 5. Production authentication smoke test
-1. Deploy this auth project to `https://www.zythea.site` and confirm `https://www.zythea.site/callback.html` loads directly.
+1. Deploy this auth project and confirm `https://zythea.site/callback.html` loads directly without switching to another hostname.
 2. Update the Supabase Site URL, redirect allowlist, and confirmation/recovery email templates as described above.
-3. Sign up with a new email address. Open the newest confirmation email and verify its link contains `token_hash` and opens `www.zythea.site/callback.html`. A successful confirmation clears its Supabase session and redirects to `https://www.zythea.site/login.html`; sign in manually afterward.
+3. Sign up with a new email address. Open the newest confirmation email and verify its link contains `token_hash` and opens `zythea.site/callback.html`. A successful confirmation clears any temporary session and redirects to `https://zythea.site/login.html`; sign in manually afterward.
 4. Sign in on the auth site and verify invalid credentials and unconfirmed accounts are rejected. Confirm the dashboard handoff accepts the auth site's Origin and establishes the dashboard session.
-5. Use Forgot password, open the email link, confirm it returns to `www.zythea.site/callback.html` with `token_hash` and `type=recovery`, set a new password, and sign in with it. Request another recovery link and verify that an expired or already-used link displays an error instead of redirecting elsewhere.
+5. Use Forgot password, open the email link, confirm it returns to `zythea.site/callback.html` with `token_hash` and `type=recovery`, set a new password, and sign in with it. Request another recovery link and verify that an expired or already-used link displays an error instead of redirecting elsewhere.
 
 ## Notes
 - Local Movies, TV Shows, Anime, Browse, and Watchlist navigation is available through `catalog.html`. Watchlist entries are stored in the browser's local storage on the current device and are not synced to a Zythea account.
