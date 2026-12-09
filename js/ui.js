@@ -188,7 +188,14 @@ function renderFeaturedPicks(titles) {
     return button;
   });
   picks.replaceChildren(...buttons);
-  if (featured.length) setFeaturedTitle(featured[0], 0);
+  if (!featured.length) return;
+  setFeaturedTitle(featured[0], 0);
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || featured.length < 2) return;
+  let index = 0;
+  window.setInterval(() => {
+    index = (index + 1) % featured.length;
+    setFeaturedTitle(featured[index], index);
+  }, 7000);
 }
 
 export async function loadHomeCatalog() {
@@ -204,7 +211,8 @@ export async function loadHomeCatalog() {
       with_origin_country: 'NG',
       sort_by: 'popularity.desc'
     }),
-    fetchTitles('movie/upcoming')
+    fetchTitles('movie/upcoming'),
+    fetchTitles('movie/now_playing')
   ]);
   const rails = [
     ['trending-movies-rail', requests[0], 'Movie'],
@@ -219,6 +227,10 @@ export async function loadHomeCatalog() {
   });
 
   if (requests[0].status === 'fulfilled') {
-    renderFeaturedPicks(requests[0].value);
+    const nowPlaying = requests[4];
+    const latestMovies = nowPlaying.status === 'fulfilled'
+      ? nowPlaying.value.filter(title => title.backdrop_path)
+      : [];
+    renderFeaturedPicks(latestMovies.length ? latestMovies : requests[0].value);
   }
 }
