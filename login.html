@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <title>Sign in – Zynema</title>
+    <title>Sign in – Zythea</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="icon" type="image/png" href="zynema-logo.png" />
@@ -12,7 +12,7 @@
   <body>
     <header class="top">
       <div class="wrap">
-        <a class="brand" href="index.html">Zyn<i>e</i>ma</a>
+        <a class="brand" href="index.html">Zythea</a>
         <button id="menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav">Menu</button>
         <nav id="nav" aria-label="Main navigation">
           <a href="index.html">Home</a>
@@ -33,7 +33,7 @@
     </script>
     <div class="auth">
       <aside class="art">
-        <a class="brand" href="index.html">Zyn<i>e</i>ma</a>
+        <a class="brand" href="index.html">Zythea</a>
         <h2>Your digital cinema.</h2>
         <p>
           Discover films, build your watchlist and pick up where you left off on
@@ -44,7 +44,7 @@
       <main class="pane">
         <form class="form" id="f" novalidate>
           <h1>Welcome back</h1>
-          <p class="sub">Sign in to continue to Zynema.</p>
+          <p class="sub">Sign in to continue to Zythea.</p>
 
           <div class="field">
             <label for="email">Email address</label>
@@ -86,7 +86,7 @@
           <button class="btn btn-primary" id="go" type="submit">Sign in</button>
 
           <p class="alt">
-            New to Zynema? <a href="signup.html">Create an account</a>
+            New to Zythea? <a href="signup.html">Create an account</a>
           </p>
         </form>
       </main>
@@ -108,7 +108,7 @@
   loadMovieArtwork();
 
   const $ = (id) => document.getElementById(id);
-const DASHBOARD_ORIGIN = "https://app.zynema-app.online";
+const DASHBOARD_ORIGIN = "https://app.zythea.site";
 const HANDOFF_ENDPOINT = `${DASHBOARD_ORIGIN}/api/auth/handoff`;
   const logoutRequested =
     new URLSearchParams(window.location.search).get("logout") === "1";

@@ -226,7 +226,7 @@ export async function loadCatalogPage() {
   const searchInput = document.getElementById('catalog-query');
   if (!grid || !titleElement || !description || !resultsTitle || !resultsKicker || !searchForm || !searchInput) return;
 
-  document.title = `${selected.title} | Zynema`;
+  document.title = `${selected.title} | Zythea`;
   titleElement.textContent = selected.title;
   description.textContent = selected.description;
   resultsTitle.textContent = category === 'watchlist' ? 'Saved for later' : 'Popular this week';

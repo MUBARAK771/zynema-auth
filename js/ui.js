@@ -155,7 +155,7 @@ function setFeaturedTitle(title, index) {
     : '';
   const type = title.title ? 'Movie' : 'Series';
   heading.textContent = name;
-  description.textContent = title.overview || 'Discover this title and more with Zynema.';
+  description.textContent = title.overview || 'Discover this title and more with Zythea.';
   metadata.replaceChildren();
   [type, year, rating].filter(Boolean).forEach(value => {
     const item = document.createElement('span');

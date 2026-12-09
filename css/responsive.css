@@ -3,6 +3,10 @@
     grid-template-columns: 1fr
   }
 
+  .art {
+    display: flex
+  }
+
   #menu-btn {
     display: block
   }
@@ -134,7 +138,7 @@
     gap: 2rem
   }
 
-  .why-zynema {
+  .why-zythea {
     padding: 3.5rem 0
   }
 

@@ -708,7 +708,7 @@ header.top .wrap {
 }
 
 .join-banner h2,
-.why-zynema h2 {
+.why-zythea h2 {
     max-width: 18ch;
     font-size: clamp(1.8rem, 4vw, 2.8rem);
     letter-spacing: -.04em
@@ -719,7 +719,7 @@ header.top .wrap {
     color: var(--mute)
 }
 
-.why-zynema {
+.why-zythea {
     padding: 4.5rem 0 5rem;
     border-top: 1px solid #ffffff0e
 }
