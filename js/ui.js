@@ -195,7 +195,7 @@ function renderFeaturedPicks(titles) {
   window.setInterval(() => {
     index = (index + 1) % featured.length;
     setFeaturedTitle(featured[index], index);
-  }, 7000);
+  }, 6 * 60 * 1000);
 }
 
 export async function loadHomeCatalog() {
